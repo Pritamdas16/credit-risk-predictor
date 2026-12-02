@@ -1,5 +1,9 @@
 # Credit Risk Predictor
 
+**Live demo:** https://credit-risk-predictor-9tgg.onrender.com
+
+> The demo runs on Render's free plan, so the first load after a period of inactivity can take about a minute.
+
 A web app that estimates the probability that a loan applicant will default. A gradient-boosted model (XGBoost) is served through a FastAPI backend, with a custom interface that shows the result on an animated risk gauge.
 
 > Add a screenshot here: `![App screenshot](docs/screenshot.png)`
@@ -111,4 +115,9 @@ Allowed categorical values: `person_home_ownership` (RENT, MORTGAGE, OWN, OTHER)
    - **Start command:** `uvicorn main:app --host 0.0.0.0 --port $PORT`
 4. Deploy. Render builds the app and gives you a public URL.
 
+On the free plan the service sleeps when idle, so the first request after a break can take about a minute.
 
+## Notes
+
+- Library versions in `requirements.txt` must match the versions used to train the model, otherwise the pickled model may fail to load or behave differently.
+- This project is for learning and demonstration. It should not be used for real lending decisions.
